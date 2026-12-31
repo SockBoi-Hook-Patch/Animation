@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=fonts.css><canvas id=c width=1920 height=1080></canvas>
+<script src=web/lib.js></script><script src=web/chars.js></script><script src=web/env.js></script><script src=load.js></script><script>
+loadF().then(()=>{const x=c.getContext('2d');const T=(s,X,Y,z,f='#fff',st=INK,sw=0,al='center')=>text(x,s,X,Y,z,f,st,sw,'Kanit',700,al);
+drawSky(x,'#3ea6ee','#d6f1fb',0,620);circle(x,1840,70,58);fillStroke(x,'#ffe27a',6);drawCloud(x,330,120,85,1);drawCloud(x,1470,75,42,2);
+// buildings
+const R=rng(12);let bx=-40;const cols=['#f3c98b','#e99a86','#9fcfc4','#f1e0a8','#c6b3dd','#f0a96c'];let i=0;
+while(bx<1960){const w=150+R()*90,h=190+R()*190;x.beginPath();x.rect(bx,600-h,w,h);fillStroke(x,cols[i++%6],6);
+ x.fillStyle='rgba(0,0,0,.10)';x.fillRect(bx+w-28,600-h+3,25,h);
+ for(let yy=600-h+30;yy<520;yy+=62)for(let xx=bx+22;xx<bx+w-55;xx+=54){x.beginPath();x.rect(xx,yy,32,36);fillStroke(x,'#5b86a6',4);}bx+=w;}
+// poles + wires
+for(const p of [120,1080,1820]){x.fillStyle='#8d8794';x.beginPath();x.rect(p,170,22,440);fillStroke(x,'#a39ca8',5);}
+x.strokeStyle=INK;for(let k=0;k<9;k++){x.lineWidth=3+k%3;x.beginPath();x.moveTo(-20,200+k*6);x.quadraticCurveTo(60,230+k*9,130,190+k*7);x.quadraticCurveTo(600,250+k*13,1090,190+k*6);x.quadraticCurveTo(1450,250+k*11,1830,190+k*7);x.lineTo(1940,220+k*6);x.stroke();}
+// strata
+const L=[[600,54,'#d9d3c7',''],[654,66,'#e58a5a','ครั้งที่ 299 · เดือนที่แล้ว'],[720,66,'#8fb8a8','ครั้งที่ 298 · เดือนก่อนโน้น'],[786,60,'#e7c25c','ครั้งที่ 297 · เปลี่ยนสีเฉยๆ'],[846,58,'#b98aa8','...'],[904,190,'#8a5a3c','ครั้งที่ 1 · ยังดีอยู่เลย']];
+L.forEach(([y,h,col,lab],k)=>{x.beginPath();x.rect(-10,y,1940,h);fillStroke(x,col,6);x.save();x.beginPath();x.rect(0,y+3,1920,h-6);x.clip();x.strokeStyle='rgba(30,20,30,.35)';x.lineWidth=4;
+ if(k<5)for(let u=(k%2)*50-60;u<1960;u+=104){x.beginPath();x.moveTo(u,y);x.lineTo(u+(k==3?26:0),y+h);x.stroke();}
+ else{const q=rng(8);for(let n=0;n<70;n++){ellipse(x,q()*1920,y+20+q()*h,6+q()*12,4+q()*7);x.fillStyle='rgba(50,25,20,.35)';x.fill();}}x.restore();});
+L.forEach(([y,h,,lab],k)=>{if(!lab||lab=='...')return;x.font='700 32px Kanit';const w=x.measureText(lab).width+44;x.beginPath();x.roundRect(k==5?1440-w/2:1530-w/2+(k%2)*60,y+9,w,46,12);fillStroke(x,'#fffaf0',4);T(lab,k==5?1440:1530+(k%2)*60,y+33,32,INK);});
+// fossils
+star5(x,330,985,1,0);x.save();x.translate(690,800);x.rotate(-.2);x.beginPath();x.roundRect(-46,-26,92,60,8);fillStroke(x,'#f7e9b0',5);T('งบ',0,6,34,'#b3271e');x.restore();
+// pit
+path(x,[[250,597],[300,650],[345,640],[390,704],[455,664],[500,650],[560,597]]);fillStroke(x,'#4a3a3c',6);
+// banner
+for(const p of [640,1290]){x.beginPath();x.rect(p,100,16,505);fillStroke(x,'#d8b36a',5);}
+x.beginPath();x.roundRect(610,38,730,112,12);fillStroke(x,'#d8312b',7);T('พิธีเปิดทางเท้าใหม่ ครั้งที่ 300',975,96,50,'#fff');
+// worker
+const hard=(col)=>(ctx)=>{};
+function helmet(X,Y,s,col){x.save();x.translate(X,Y-.765*s);x.beginPath();x.arc(0,-.03*s,.2*s,Math.PI,0);x.closePath();fillStroke(x,col,.017*s);x.beginPath();x.roundRect(-.25*s,-.055*s,.5*s,.045*s,.02*s);fillStroke(x,col,.015*s);x.restore();}
+x.save();x.translate(410,425);x.beginPath();x.rect(-24,0,48,130);fillStroke(x,'#ffcf33',6);x.beginPath();x.roundRect(-75,-14,150,22,10);fillStroke(x,'#3b3540',5);x.beginPath();x.rect(-9,130,18,115);fillStroke(x,'#c9c9d2',5);x.restore();
+drawStick(x,{x:300,y:605,s:400,cols:['#ff7a1f','#ff7a1f'],hat:'none',belt:false,vest:'#e8ff5a',arms:{L:{ik:[.1,-.44]},R:{ik:[.27,-.45]}},face:{eyes:'half',look:[.6,.4],mouth:'flat',browAng:.1}});helmet(300,605,400,'#ffd21f');
+[[200,590,34],[470,585,44],[545,560,30],[570,600,26]].forEach((p,k)=>puff(x,...p,0,'#eee6d6',k+3));
+T('ตึก!',560,470,60,'#ffe14d',INK,14);T('ตึก!',150,400,46,'#ffe14d',INK,12);
+// official
+x.strokeStyle='#e0392f';x.lineWidth=20;x.beginPath();x.moveTo(655,480);x.quadraticCurveTo(800,520,905,488);x.moveTo(960,488);x.quadraticCurveTo(1130,520,1290,478);x.stroke();
+drawStick(x,{x:930,y:610,s:450,cols:['#2a2f45','#2a2f45'],hat:'none',belt:false,blush:true,arms:{L:[.9,-2.1],R:{ik:[.02,-.27]}},face:{eyes:'happy',mouth:'grin',browUp:1}});
+x.save();x.translate(930,610);x.scale(450,450);path(x,[[-.035,-.62],[.035,-.62],[.0,-.55]]);x.fillStyle='#fff';x.fill();path(x,[[-.018,-.575],[.018,-.575],[.026,-.42],[0,-.385],[-.026,-.42]]);fillStroke(x,'#e8b321',.01);
+x.beginPath();x.arc(0,-.765,.195,Math.PI*1.06,Math.PI*1.94);x.quadraticCurveTo(.05,-.90,-.13,-.83);x.closePath();fillStroke(x,'#2b2430',.014);x.restore();
+x.save();x.translate(938,490);x.rotate(-.5);for(const a of[-1,1]){x.save();x.rotate(a*.32);x.beginPath();x.roundRect(0,-6,82,12,6);fillStroke(x,'#dfe5ee',4);circle(x,-20,0,17);x.lineWidth=9;x.strokeStyle='#e8b321';x.stroke();x.restore();}x.restore();
+// citizen
+drawStick(x,{x:1600,y:608,s:390,flip:-1,cols:['#8a5fc0','#8a5fc0'],hat:'none',belt:false,arms:{L:[.25,-.1],R:{ik:[.17,-.66]}},face:{eyes:'wide',look:[.5,.2],mouth:'o',browUp:1.2,browAng:-.3}});
+x.save();x.translate(1600,608);x.scale(390,390);x.beginPath();x.arc(0,-.775,.2,Math.PI*1.02,Math.PI*1.98);x.quadraticCurveTo(0,-.93,-.19,-.79);x.closePath();fillStroke(x,'#b9b4bd',.015);circle(x,.03,-.99,.075);fillStroke(x,'#b9b4bd',.015);x.restore();
+x.beginPath();x.roundRect(1628,520,70,82,10);fillStroke(x,'#ff8fb0',5);sweat(x,1500,300,22);
+x.beginPath();x.moveTo(1600,205);x.roundRect(1440,120,330,96,24);fillStroke(x,'#fff',6);path(x,[[1580,212],[1620,212],[1600,248]]);x.fillStyle='#fff';x.fill();T('เพิ่งปูเมื่อวาน...',1605,168,38,INK);
+T('ทางเท้ายังไม่ทันแห้ง ก็ได้เวลาทุบใหม่',960,1024,58,'#fff','#111',14);window.OK=1});
+</script>
