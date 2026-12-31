@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-thai-700-normal.woff2);unicode-range:U+0E00-0E7F}@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-latin-700-normal.woff2);unicode-range:U+0-FF}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script src=lib.js></script><script src=chars.js></script><script src=env.js></script><script src=common.js></script><script>
 ready.then(()=>{const x=c.getContext('2d');x.fillStyle='#1c2036';x.fillRect(0,0,1920,1080);x.fillStyle='#262b47';for(let i=0;i<14;i++)x.fillRect(i*140,0,70,1080);
 x.fillStyle='#e9e2d0';x.fillRect(0,790,1920,290);x.fillStyle=INK;x.fillRect(0,786,1920,7);
-T(x,'กะดึก',150,95,92,'#ffe14d',INK,16,'left');T(x,'หนึ่งในห้าคนนี้ ซ่อนรอยกัดไว้',470,108,46,'#fff',INK,10,'left');
-const L=[['mek','พนักงานกะดึก','คืนนี้กะสุดท้าย'],['sri','ขายหมูปิ้งหน้าร้าน','บ่นว่าร้อนตลอด'],['nat','ไรเดอร์','มีผ้าพันแขน'],['wit','ขายประกัน','กอดกระเป๋าไม่ปล่อย'],['ploy','นักศึกษา','ตัวสั่น เป็นไข้'],['chai','ยามตึกข้างๆ','เดินกะเผลก'],['zom','พนักงานออฟฟิศ','“ประชุม... เก้าโมง...”']];
-L.forEach(([id,a,b],i)=>{const X=150+i*270;actor(x,id,X,810,540);T(x,CAST[id].name,X,880,46,id=='zom'?'#4f7a35':INK);T(x,a,X,935,28,'#5b5260');T(x,b,X,982,27,'#c0362c');});window.OK=1});
+T(x,'กะดึก',150,95,92,'#ffe14d',INK,16,'left');T(x,'หนึ่งในลูกค้าสี่คนนี้ ซ่อนรอยกัดไว้',470,108,46,'#fff',INK,10,'left');
+const L=[['mek','พนักงานกะดึก','คืนนี้กะสุดท้าย'],['yi','ขายหมูปิ้งหน้าร้าน','บ่นว่าร้อนตลอด'],['tawan','ไรเดอร์','มีผ้าพันแขน'],['keng','ขายประกัน','กอดกระเป๋าไม่ปล่อย'],['thep','ยามตึกข้างๆ','เดินกะเผลก'],['zom','พนักงานออฟฟิศ','“ประชุม... เก้าโมง...”']];
+L.forEach(([id,a,b],i)=>{const X=165+i*305;actor(x,id,X,810,540);T(x,CAST[id].name,X,880,46,id=='zom'?'#4f7a35':INK);T(x,a,X,935,28,'#5b5260');T(x,b,X,982,27,'#c0362c');});window.OK=1});
 </script>
