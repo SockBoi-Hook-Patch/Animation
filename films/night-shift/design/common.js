@@ -19,6 +19,10 @@ const CAST={
  keng:{name:'เก่ง',cols:['#2a3150','#2a3150'],sweat:1,face:{eyes:'wide',mouth:'teeth',browAng:-.35,browUp:.8,look:[-.6,0]},arms:{L:{ik:[.02,-.38]},R:{ik:[.04,-.44]}},
   top(x){path(x,[[-.04,-.62],[.04,-.62],[0,-.53]]);x.fillStyle='#fff';x.fill();path(x,[[-.018,-.58],[.018,-.58],[.02,-.5],[-.02,-.5]]);fillStroke(x,'#d8312b',.009);x.beginPath();x.roundRect(-.13,-.485,.26,.19,.02);fillStroke(x,'#7a4a2c',.014);x.beginPath();x.roundRect(-.03,-.42,.06,.035,.008);fillStroke(x,'#e8c04a',.009);circle(x,-.1,-.37,.03);x.fillStyle=INK;x.fill();circle(x,.1,-.43,.03);x.fill();
    hair(x,'#2b2430',x=>{x.quadraticCurveTo(.02,-.93,-.12,-.83)});}},
+ mark:{name:'มาร์ค',cols:['#18a3a3','#18a3a3'],blush:true,face:{eyes:'normal',mouth:'grin',browAng:-.35,browUp:.6,look:[.7,-.2]},arms:{L:{ik:[.05,-.42]},R:{ik:[.27,-.6]}},
+  top(x){line(x,-.045,-.6,-.05,-.5,.009,'#fff');line(x,.045,-.6,.05,-.5,.009,'#fff');
+   hair(x,'#a8683a',x=>{x.lineTo(.12,-.85);x.lineTo(.08,-.9);x.lineTo(.02,-.84);x.lineTo(-.04,-.9);x.lineTo(-.1,-.83);x.lineTo(-.19,-.79)});
+   x.save();x.translate(.27,-.64);x.rotate(.12);x.beginPath();x.roundRect(-.045,-.09,.09,.16,.016);fillStroke(x,'#2b2f3d',.012);circle(x,0,-.06,.012);x.fillStyle='#e0392f';x.fill();x.restore();}},
  thep:{name:'เทพ',cols:['#5f86b8','#5f86b8'],belt:true,face:{eyes:'smug',mouth:'smirk',browOne:1},arms:{L:[.9,-2.2],R:[.35,-.2]},legs:{L:[.1,-.04],R:[.28,-.35]},
   top(x){path(x,[[.02,-.56],[.09,-.56],[.09,-.5],[.055,-.47],[.02,-.5]]);fillStroke(x,'#e8c04a',.009);
    x.beginPath();x.moveTo(-.075,-.7);x.quadraticCurveTo(0,-.745,.075,-.7);x.quadraticCurveTo(0,-.715,-.075,-.7);fillStroke(x,'#8b8790',.012);
