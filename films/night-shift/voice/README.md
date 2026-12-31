@@ -11,4 +11,6 @@
 3. `python3 dub.py build <workdir>` เขียน `../part1/durations.js` และ `voice.wav`
 4. `../part1/make.sh out.mp4 <workdir>/voice.wav`
 
+**ฉบับร่าง:** เติม `--draft` ในขั้น 1-3 เพื่อใช้ `gemini-3.8-flash-lite-tts` (โควตาแยก 9 คำขอเหมือนกัน) เอกสาร Google ไม่ได้ระบุว่ารุ่นนี้รองรับภาษาไทย ไฟล์อยู่ใน workdir ไม่ลง `takes/` และให้รัน build ในสำเนาของ `night-shift` เพราะมันเขียนทับ `part1/durations.js`
+
 `takes/*0.flac` คือเสียงจากคลิปเทียบที่ผู้ใช้ฟังแล้วเลือก มีบทจริง 11 บท `compare.py` คือตัวทำคลิปเทียบ

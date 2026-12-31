@@ -2,6 +2,7 @@
 fetch  asks Gemini for the batches in takes/ that are missing (one request each; 10 a day are free)
 cut    splits every batch into <workdir>/lines/<beat id>.wav and prints what was heard on each line
 build  writes ../part1/durations.js and <workdir>/voice.wav, for ../part1/make.sh out.mp4 voice.wav
+--draft uses the Flash-Lite model (its own quota) and keeps its batches in <workdir>/draft, never in takes/.
 A batch holds many lines of one role; cut finds the lines by transcribing the batch with word times."""
 import difflib,json,os,re,subprocess as sp,sys
 from concurrent.futures import ThreadPoolExecutor as Pool
@@ -32,15 +33,17 @@ MARK0='อันนี้ไม่ใช่คอนเทนต์นะคร�
 MIN=dict(ph1=5.5,ph4=3.4,mop1=5.7,th3=3.2,ph3=2.5,wh3=1.2,chEnd=3.4,suit3=4)
 def beats():return json.loads(sp.check_output(['node','-e',"global.window={};require('./durations.js');const m=require('./beats.js');console.log(JSON.stringify({b:m.BEATS,t:m.TOTAL}))"],cwd=P))
 BT={b['id']:b for b in beats()['b']}
+DRAFT='--draft' in sys.argv
+take=lambda k:(W+'draft/' if DRAFT and not k.endswith('0') else T)+k+'.flac'
 ids=lambda k:[i if i is None or isinstance(i,str) else i[0] for i in B[k]]
 text=lambda i:BT[i]['t'] if i else MARK0
 def fetch(k):
-    f=T+k+'.flac'
+    f=take(k)
     if os.path.exists(f):return
     n=len(B[k]);it=[(text(i)+(' <long pause>' if j<n-1 else ''),s) for j,(i,s) in enumerate(B[k])];who=[BT[i]['who'] for i,_ in B[k]]
     if len(set(who))>1:it=[(*x,w) for x,w in zip(it,who)];v={w:V[w] for w in dict.fromkeys(who)}
     else:v=V[who[0]]
-    try:gemini.say(it,v,W+k+'.wav')
+    try:gemini.say(it,v,W+k+'.wav',*(['gemini-3.8-flash-lite-tts'] if DRAFT else []))
     except RuntimeError as e:return print(k,'FAILED',e)
     sp.run(['ffmpeg','-v','error','-y','-i',W+k+'.wav',f],check=True);print(k,'ok')
 def pcm(f,*flt):return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,*flt,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32)
@@ -60,7 +63,7 @@ def relisten(k,x):
         f=f'{W}{k}.part{n}.wav';save(f,x[int(a*SR):int(b*SR)]);o+=[(w,s+a,t+a) for w,s,t in gemini.words(f,'audio/wav')];os.remove(f)
     return o
 def cut(k,again=False):
-    f=T+k+'.flac'
+    f=take(k)
     if not os.path.exists(f):return [(k,None,0,'missing')]
     j=W+k+'.words.json'
     if not os.path.exists(j):json.dump(gemini.words(f,'audio/flac'),open(j,'w'))
@@ -93,15 +96,21 @@ def cut(k,again=False):
         if i:save(f'{W}lines/{i}.wav',y)
         out.append((k,i,len(y)/SR,f'{q:.2f} {text(i)}  =>  {h}'))
     return cut(k,True) if low and not again else out
+def tight(x,keep=.4):
+    """Shorten pauses inside a line to keep seconds; the model likes to leave a second or two between phrases."""
+    o=[];p=0
+    for a,b in silences(x):
+        if a>.05 and b<len(x)/SR-.05 and b-a>keep:m=int((a+keep/2)*SR);n=int((b-keep/2)*SR);o.append(x[p:m]);p=n
+    return np.concatenate([*o,x[p:]])
 def level(x): # same loudness for every line, by the loud half of its frames
-    h=SR//50;r=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));return x*min(.12/np.sqrt((np.sort(r)[len(r)//2:]**2).mean()),.95/np.abs(x).max())
+    h=SR//50;r=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));y=x*.24/np.sqrt((np.sort(r)[len(r)//2:]**2).mean());return np.where(np.abs(y)>.6,np.sign(y)*(.6+.35*np.tanh((np.abs(y)-.6)/.35)),y)
 def build():
     if not os.path.exists(W+'lines/ch0.wav'):raise SystemExit('door line missing')
     sp.run(['ffmpeg','-v','error','-y','-i',W+'lines/ch0.wav','-af',f'asetrate={int(SR*.62)},aresample={SR},vibrato=f=4:d=.35',W+'lines/chEnd.wav'],check=True)
     src=lambda b:W+'lines/'+('ch0' if b['who']=='door' and b['id']!='chEnd' else b['id'])+'.wav'
     say=[b for b in BT.values() if b.get('t')];miss=[b['id'] for b in say if not os.path.exists(src(b))]
     if miss:raise SystemExit('lines missing: '+' '.join(miss))
-    A={b['id']:level(pcm(src(b))) for b in say}
+    A={b['id']:level(pcm(src(b)) if b['who']=='zom' or b['id']=='chEnd' else tight(pcm(src(b)))) for b in say}
     d={i:round(max(len(a)/SR+.05,MIN.get(i,0)),2) for i,a in A.items()}
     open(P+'durations.js','w').write('// seconds per beat id, written by ../voice/dub.py from the real voice takes\nwindow.DURATIONS='+json.dumps(d)+';\n')
     z=beats();o=np.zeros(int((z['t']+1)*SR))
@@ -109,7 +118,7 @@ def build():
         if b['id'] in A:a=A[b['id']];i=int(b['start']*SR);o[i:i+len(a)]+=a
     save(W+'voice.wav',o);print('voice.wav %.1fs, %d lines'%(z['t'],len(A)))
 if __name__=='__main__':
-    W=os.path.abspath(sys.argv[2])+'/';os.makedirs(W+'lines',exist_ok=True)
+    W=os.path.abspath(sys.argv[2])+'/';os.makedirs(W+'lines',exist_ok=True);os.makedirs(W+'draft',exist_ok=True)
     if sys.argv[1]=='fetch':
         with Pool(3) as p:list(p.map(fetch,[k for k in B if not k.endswith('0')]))
     elif sys.argv[1]=='cut':
