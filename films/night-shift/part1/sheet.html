@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-thai-700-normal.woff2);unicode-range:U+0E00-0E7F}@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-latin-700-normal.woff2);unicode-range:U+0-FF}body{margin:0}canvas{display:block}</style><canvas id=c width=1920 height=1500></canvas>
+<script src=lib.js></script><script src=chars.js></script><script src=env.js></script><script src=durations.js></script><script src=beats.js></script><script src=cast.js></script><script src=sets.js></script><script>
+// cast sheet: every character in the usual pose, then with a few faces
+document.fonts.load('700 40px Kanit','กab').then(()=>document.fonts.load('700 40px Kanit','25')).then(()=>{const x=c.getContext('2d');x.fillStyle='#f4ecfb';x.fillRect(0,0,1920,1500);x.fillStyle='#e9ddf6';x.fillRect(0,690,1920,120);GT=1;
+const I=['mek','yi','tawan','keng','mark','thep','zom'];I.forEach((id,i)=>{const X=150+i*270;P(x,id,X,730,{s:620,still:1,walk:null});TX(x,CAST[id].name,X,785,42,INK);
+P(x,id,X,1060,{s:330,still:1,arms:{L:[2.4,.2],R:[2.4,.2]},nophone:1,face:{eyes:'wide',mouth:'grin',browAng:-.4}});P(x,id,X,1290,{s:250,sit:1,still:1,face:{eyes:'squint',mouth:'o'}});});
+for(let v=0;v<5;v++)Z(x,160+v*210,1480,{v,s:200});for(let v=0;v<4;v++)sil(x,1230+v*180,1480,200,v,'#8d86b5');window.OK=1});
+</script>

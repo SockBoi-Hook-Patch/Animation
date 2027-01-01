@@ -4,8 +4,10 @@
 
 - `beats.js` เส้นเวลา: บทพูดทุกบรรทัด ผู้พูด ความยาว เสียงประกอบ และดนตรี
 - `cast.js` ตัวละคร, `sets.js` ฉาก, `shots.js` ช็อตทั้งหมด (ผูกกับ id ของบรรทัดใน `beats.js`), `main.js` ซับไตเติล
-- `audio.py` เสียงประกอบ ดนตรี และเสียงพึมพำแทนเสียงพากย์
-- `lib.js`, `chars.js`, `env.js` มาจากสกิล stick-figure
+- `audio.py` เสียงประกอบ การผสมเสียง และเสียงพึมพำแทนเสียงพากย์
+- `music.py` ดนตรีประกอบแต่งเอง 10 เพลง ใช้ทำนองเสียงกริ่งประตู (โด ซอล ลา มี) เป็นธีมหลัก เล่นด้วย FluidR3 GM (MIT) ต้องติดตั้ง `apt-get install -y fluidsynth fluid-soundfont-gm` ฟังแยกเพลง: `python3 music.py <โฟลเดอร์>` เลือกเพลงต่อฉากที่ `mus` ใน `beats.js`
+- `chars.js` โครงตัวละครจิบิ, `sheet.html` แผ่นรวมตัวละคร (ภาพ: `cast.png`)
+- `lib.js`, `env.js` มาจากสกิล stick-figure
 
 ทำวิดีโอ: `./make.sh out.mp4`  ดูภาพนิ่ง: `node render.cjs stills <โฟลเดอร์> 12.5,40`
 

@@ -77,42 +77,18 @@ if '--no-mumble' not in sys.argv and '--voice' not in sys.argv:
 if '--voice' in sys.argv:
     import subprocess;raw=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[sys.argv.index('--voice')+1],'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
     v=np.frombuffer(raw,np.float32).reshape(-1,2)[:N];vo[:len(v)]+=v*.8
-# music
-mid=lambda m:440*2**((m-69)/12)
-def drone(d):
-    t=T(d);x=sum(g*np.sin(2*np.pi*f*t+np.sin(2*np.pi*r*t)) for f,g,r in((55,1,.11),(55.4,.8,.07),(82.4,.35,.13),(110.7,.22,.05),(233,.05,.19)));return x*.2+.5*lp(noise(d),180)*(.6+.4*np.sin(2*np.pi*.09*t))
-def pl(m,d=.5,k=9):return tone(mid(m),d,k,(1,.45,.22,.1))
-def comic(d):
-    b=60/104;o=[];bars=[(45,(57,60,64)),(43,(55,59,62)),(41,(53,57,60)),(40,(56,59,64))];mel=[76,None,72,None,74,71,None,69, None,67,71,None,74,None,71,None, 72,None,69,None,65,None,69,72, None,71,None,68,71,None,76,None];i=0
-    while i*b*4<d:
-        r,c=bars[i%4]
-        for q in range(4):
-            tt=(i*4+q)*b
-            if tt<d:o.append((tt,.55*pl(r-(5 if q==2 else 0) if q%2==0 else c[0],.4,8) if q%2==0 else sum(pl(m,.3,14) for m in c)*.16));o.append((tt+b/2,.06*S['click']))
-        if (i//4)%2==0 or i%4>1:
-            for e in range(8):
-                m=mel[(i%4)*8+e];tt=i*4*b+e*b/2
-                if m and tt<d:o.append((tt,.3*pl(m,.35,11)))
-        i+=1
-    return seq(o,d)
-def chase(d):
-    b=60/168;o=[];k=[33,33,36,33,39,33,38,36]
-    for i in range(int(d/(b/2))):
-        tt=i*b/2;m=k[i%8]+(1 if (i//32)%2 else 0);o.append((tt,.55*tone(mid(m),.2,11,(1,.7,.5,.35,.2))))
-        if i%4==0:o.append((tt,.55*S['thump']))
-        if i%4==2:o.append((tt,.22*S['slap']))
-        o.append((tt,.07*S['click']))
-        if i%16 in(0,3,6):o.append((tt,.12*sum(tone(mid(q),.25,8) for q in(69,72,75))))
-    return seq(o,d)
+# music: see music.py; 'stop' is silence
+import music
 sec=[(max(0,b['start']-b.get('pre',0)),b['mus']) for b in beats if b.get('mus')]+[(B['total'],'stop')]
-G=dict(drone=.34,comic=.25,chase=.38)
+G=dict(night=.8,chase=.9,lull=.8,tense=.85)
 for (a,m),(z,_) in zip(sec,sec[1:]):
     if m=='stop' or z-a<.2:continue
-    x={'drone':drone,'comic':comic,'chase':chase}[m](z-a);t=T(z-a)[:len(x)];x=x[:len(t)];fi={'drone':1.5}.get(m,.02);x=x*np.minimum(1,t/fi)*np.minimum(1,(t[-1]-t)/(.35 if m!='chase' else .03));add(mu,a,x,G[m])
+    x=music.play(m,z-a,SR);t=np.arange(len(x))/SR;x=x*(np.minimum(1,t/(1.2 if m in('night','eerie','lull','tense','ending') else .02))*np.minimum(1,(t[-1]-t)/(.06 if m=='chase' else .6)))[:,None]
+    i=int(a*SR);x=x[:max(0,N-i)];mu[i:i+len(x)]+=x*G.get(m,.75)
 # duck music under speech
 g=np.ones(N)
 for b in beats:
-    if b.get('t'):g[int(b['start']*SR):int(b['end']*SR)]=.6
+    if b.get('t'):g[int(b['start']*SR):int(b['end']*SR)]=.45
 w=int(.12*SR);c=np.cumsum(np.r_[np.full(w,g[0]),g,np.full(w,g[-1])]);g=((c[2*w:]-c[:-2*w])/(2*w))[:N]
 rms=lambda a:20*np.log10((a[np.abs(a).max(1)>.01]**2).mean()**.5)
 print('dB while sounding: fx %.1f voice %.1f music %.1f'%(rms(fx*.8),rms(vo) if vo.any() else -99,rms(mu)))

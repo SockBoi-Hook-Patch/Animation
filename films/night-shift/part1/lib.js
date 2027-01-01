@@ -1,6 +1,6 @@
 // ---------- core helpers ----------
 const W = 1920, H = 1080, FPS = 24;
-const INK = '#221c22';
+const INK = '#54405a';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const inv = (a, b, v) => clamp((v - a) / (b - a));
