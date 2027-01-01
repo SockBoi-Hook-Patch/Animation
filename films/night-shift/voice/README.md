@@ -8,6 +8,8 @@
 1. `python3 eleven.py <workdir> check` ตัดเป็นบทๆ เขียน `../part1/durations.js` และ `voice.wav` (`check` ถอดเสียงเทียบกับบทด้วย ต้องมีคีย์ Gemini)
 2. `../part1/make.sh out.mp4 <workdir>/voice.wav`
 
+Part 2 ใช้เสียงชุดเดียวกัน เก็บใน `eleven2/` (เสียงประตูใช้ของ `eleven/`): เติม `PART=2` หน้าคำสั่งข้อ 1 และ `PART=../part2` หน้าข้อ 2
+
 ## ฉบับก่อน: Gemini
 
 **เสียงที่ผู้ใช้เลือก (Gemini `gemini-3.8-flash-tts`):** เมฆ Enceladus, หยี Sulafat, ตะวัน Fenrir, เก่ง Umbriel, มาร์ค Puck, เทพ Algenib

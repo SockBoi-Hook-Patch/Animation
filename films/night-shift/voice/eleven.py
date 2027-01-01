@@ -1,7 +1,8 @@
-"""Dub part 1 with the ElevenLabs takes in eleven/: python3 eleven.py <workdir> [check]
+"""Dub a part with its ElevenLabs takes: [PART=2] python3 eleven.py <workdir> [check]
+Part 1 uses eleven/, part 2 eleven2/ and so on; the door line is always the take in eleven/.
 Each take is <name>.mp3 plus <name>.json (prompt, voice, and when every piece of text is spoken, as ElevenLabs reports it).
 A take holds several lines with [pause] between them. This cuts them by those times, evens out loudness and pauses,
-then writes ../part1/durations.js and <workdir>/voice.wav for ../part1/make.sh out.mp4 voice.wav.
+then writes ../part<n>/durations.js and <workdir>/voice.wav for ../part1/make.sh out.mp4 voice.wav.
 check also transcribes every cut line with Gemini's transcriber and prints how close it is to the script."""
 import difflib,glob,json,os,re,subprocess as sp,sys
 import numpy as np
@@ -9,7 +10,8 @@ W=os.path.abspath(sys.argv[1])+'/';os.makedirs(W+'lines',exist_ok=True)
 import dub
 dub.W=W;SR=dub.SR;H=os.path.dirname(os.path.abspath(__file__))
 TEMPO=dict(mek=1.0) # >1 speeds a role up without changing its pitch
-MIN=dict(ph1=5.5,ph4=3.4,mop1=5.7,th3=3.2,ph3=2.5,wh3=1.2,chEnd=3.4,suit3=4,a=1.6,bl1=1.5)
+N=os.environ.get('PART','1')
+MIN={'1':dict(ph1=5.5,ph4=3.4,mop1=5.7,th3=3.2,ph3=2.5,wh3=1.2,chEnd=3.4,suit3=4,a=1.6,bl1=1.5),'2':dict(chE=3.4)}[N]
 ID={} # text -> beat ids
 for b in dub.BT.values():
     if b.get('t'):ID.setdefault(dub.clean(b['t']),[]).append(b['id'])
@@ -59,12 +61,13 @@ def cut(f):
     return out
 def main():
     lines={}
-    for f in sorted(glob.glob(H+'/eleven/*.mp3')):lines.update(cut(f))
+    for f in sorted({H+'/eleven/door.mp3',*glob.glob(H+'/eleven'+(N if N!='1' else '')+'/*.mp3')}):lines.update(cut(f))
     BT=dub.BT;say=[b for b in BT.values() if b.get('t')]
     for i,y in lines.items():
         r=TEMPO.get(BT[i]['who'],1);y=dub.level(y if BT[i]['who']=='zom' else dub.tight(y,.32));f=f'{W}lines/{i}.wav';dub.save(f,y)
         if r!=1:sp.run(['ffmpeg','-v','error','-y','-i',f,'-af',f'atempo={r}',f+'.t.wav'],check=True);os.replace(f+'.t.wav',f)
-    if 'ch0' in lines:sp.run(['ffmpeg','-v','error','-y','-i',W+'lines/ch0.wav','-af',f'asetrate={int(SR*.62)},aresample={SR},vibrato=f=4:d=.35',W+'lines/chEnd.wav'],check=True);lines['chEnd']=1
+    dr=[b['id'] for b in say if b['who']=='door'];last=dr[-1] # the last chime of a part is the slowed-down one
+    sp.run(['ffmpeg','-v','error','-y','-i',f'{W}lines/{dr[0]}.wav','-af',f'asetrate={int(SR*.62)},aresample={SR},vibrato=f=4:d=.35',f'{W}lines/{last}.wav'],check=True);lines[last]=1
     if 'check' in sys.argv:
         import gemini
         from concurrent.futures import ThreadPoolExecutor
@@ -73,7 +76,7 @@ def main():
             except Exception as e:h='?'+str(e)[:40]
             return f"{difflib.SequenceMatcher(None,dub.clean(BT[i]['t']),dub.clean(h),False).ratio():.2f} {len(dub.pcm(f'{W}lines/{i}.wav'))/SR:.2f}s {i} {BT[i]['t']} => {h}"
         with ThreadPoolExecutor(6) as P:
-            for r in P.map(hear,[i for i in lines if BT[i]['who']!='door' or i=='ch0']):print(r,flush=True)
+            for r in P.map(hear,[i for i in lines if BT[i]['who']!='door' or i==dr[0]]):print(r,flush=True)
     miss=[b['id'] for b in say if b['id'] not in lines]
     if miss:raise SystemExit('lines missing: '+' '.join(miss))
     A={b['id']:dub.pcm(f"{W}lines/{b['id']}.wav") for b in say}

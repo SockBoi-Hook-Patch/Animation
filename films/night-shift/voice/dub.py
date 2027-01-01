@@ -8,7 +8,7 @@ import difflib,json,os,re,subprocess as sp,sys
 from concurrent.futures import ThreadPoolExecutor as Pool
 import numpy as np
 import gemini
-H=os.path.dirname(os.path.abspath(__file__));T=H+'/takes/';P=H+'/../part1/';SR=24000
+H=os.path.dirname(os.path.abspath(__file__));T=H+'/takes/';P=H+'/../part'+os.environ.get('PART','1')+'/';SR=24000
 # chosen by the user (mek, yi, tawan, keng, mark, thep); door, mgr and zom are stand-in choices
 V=dict(mek='Enceladus',yi='Sulafat',tawan='Fenrir',keng='Umbriel',mark='Puck',thep='Algenib',door='Leda',mgr='Schedar',zom='Charon')
 LOG='A tired young Thai night-shift clerk, deadpan and dry, speaking low into a voice recorder'

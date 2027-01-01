@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All sound for part 1, synthesised. python3 audio.py beats.json out.wav [--no-mumble] [--voice voice.wav]
+"""All sound for every part, synthesised. python3 audio.py beats.json out.wav [--no-mumble] [--voice voice.wav]
 The mumble is a stand-in voice (one blip per syllable); --voice replaces it with a real take."""
 import json,sys,wave
 import numpy as np
@@ -52,7 +52,14 @@ S={
  'snap':nz(seq([(0,bp(noise(.08),700,6000)*np.exp(-T(.08)*60)),(0,thud(.2,300))],.3)),'slap':nz(bp(noise(.16),700,5000)*np.exp(-T(.16)*32)),
  'flick':nz(seq([(a,np.sign(np.sin(2*np.pi*100*T(.09)))*.5) for a in(0,.4,1.0)],1.3)),'heart':nz(seq([(0,thud(.3,70)),(.24,.7*thud(.3,62))],.7)),'step':nz(seq([(i*.05,thud(.2,150+i*12)*(1-i*.1)) for i in range(6)],.7)),
 }
-LV={'chime':.5,'scream':.6,'crash':.8,'thud':.8,'heart':.95,'groan':.42,'groan2':.42,'roar':.6,'sting':.45,'mop':.3,'wind':.4,'buzz':.2,'beep':.3,'ding':.35,'pop':.3,'busy':.15,'squeak':.15,'creak':.4}
+# added for part 2, on their own random stream so part 1 keeps its sounds
+_R=R;R=np.random.default_rng(11)
+S.update({'tape':nz(bp(noise(.6),1800,7000)*(.5+.5*np.sign(np.sin(2*np.pi*46*T(.6))))*np.minimum(1,(.6-T(.6))*8)),'rip':nz(bp(noise(.4),900,8000)*(.4+.6*np.abs(np.sin(2*np.pi*33*T(.4))))*np.minimum(1,T(.4)*5)),
+ 'rustle':nz(seq([(a,bp(noise(.16),1800,8000)*np.sin(np.pi*T(.16)/.16)**2*g) for a,g in((0,.7),(.13,1),(.34,.6),(.46,.9))],.7)),'rattle':nz(seq([(i*.062,thud(.07,300+40*(i%3))+.4*bp(noise(.07),1500,6000)*np.exp(-T(.07)*60)) for i in range(18)],1.25)),
+ 'boing':nz(sweep(150,420,.42,5)*(1+.5*np.sin(2*np.pi*22*T(.42)))),'sizzle':nz(bp(noise(1.5),2500,9000)*(.5+.5*lp(R.standard_normal(int(1.5*SR)),40)/.05).clip(0,1.5)*np.sin(np.pi*T(1.5)/1.5)**.5),
+ 'down':nz(sweep(420,40,1.1,1.5)+.3*sweep(840,80,1.1,2)),'up':nz((sweep(60,420,.7,.4)+.3*sweep(120,840,.7,.6))*np.minimum(1,(.7-T(.7))*6)),'tread':nz(seq([(i*.38,thud(.16,140)) for i in range(4)],1.5))})
+R=_R
+LV={'tape':.2,'rip':.35,'rustle':.35,'rattle':.35,'boing':.35,'sizzle':.22,'down':.4,'up':.35,'tread':.5,'chime':.5,'scream':.6,'crash':.8,'thud':.8,'heart':.95,'groan':.42,'groan2':.42,'roar':.6,'sting':.45,'mop':.3,'wind':.4,'buzz':.2,'beep':.3,'ding':.35,'pop':.3,'busy':.15,'squeak':.15,'creak':.4}
 fx=np.zeros((N,2));vo=np.zeros((N,2));mu=np.zeros((N,2))
 def add(bus,t,x,g=1.,pan=0.):
     i=int(max(0,t)*SR);x=x[:max(0,N-i)];bus[i:i+len(x),0]+=x*g*(1-max(0,pan));bus[i:i+len(x),1]+=x*g*(1+min(0,pan))
@@ -68,11 +75,11 @@ def blip(f,v,d):
 if '--no-mumble' not in sys.argv and '--voice' not in sys.argv:
     for b in beats:
         if not b.get('t'):continue
-        slow=b['id'] in('chEnd','suit3');words=b['t'].split(' ');tot=sum(len(w)+2 for w in words);t=b['start']
+        slow=b['id'] in('chEnd','chE','suit3');words=b['t'].split(' ');tot=sum(len(w)+2 for w in words);t=b['start']
         for w in words:
             wd=b['d']*(len(w)+2)/tot;live=b['d']*len(w)/tot*.94;n=max(1,round(len(w)/2.7));sd=live/n
             for i in range(n):
-                f=F0[b['who']]*(.6 if b['id']=='chEnd' else 1)*(1.1-.2*i/n)*R.uniform(.93,1.08);add(vo,t+i*sd,blip(f,'aiueo'[R.integers(5)],min(sd*(.95 if slow else .82),.5)),.15 if b.get('vo') else .23)
+                f=F0[b['who']]*(.6 if b['id'] in('chEnd','chE') else 1)*(1.1-.2*i/n)*R.uniform(.93,1.08);add(vo,t+i*sd,blip(f,'aiueo'[R.integers(5)],min(sd*(.95 if slow else .82),.5)),.15 if b.get('vo') else .23)
             t+=wd
 if '--voice' in sys.argv:
     import subprocess;raw=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[sys.argv.index('--voice')+1],'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
