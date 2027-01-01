@@ -1,0 +1,533 @@
+[
+ {
+  "id": "roblox",
+  "name": "Roblox",
+  "kit": "roblox",
+  "cut": "// #  SCENE   ",
+  "sub": {
+   "font": "600 60px Mitr"
+  }
+ },
+ {
+  "id": "sims",
+  "name": "The Sims",
+  "kit": "sims",
+  "cut": "// #  SCENE: ",
+  "patch": [
+   [
+    "sun.shadow.mapSize.set(3072, 3072)",
+    "sun.shadow.mapSize.set(2048,2048)"
+   ]
+  ],
+  "sub": {
+   "font": "600 52px Mitr"
+  }
+ },
+ {
+  "id": "ps2",
+  "name": "เกมยุค PS2",
+  "kit": "ps2",
+  "cut": "// ██  SCENE: ",
+  "patch": [
+   [
+    "R.setSize(1080, 1920, false)",
+    "R.setSize(1280, 720, false)"
+   ],
+   [
+    "Math.round(this.w * 16 / 9)",
+    "Math.round(this.w * 9 / 16)"
+   ]
+  ],
+  "sub": {
+   "font": "700 50px Chakra",
+   "color": "#ffe23e",
+   "stroke": "9px #000"
+  }
+ },
+ {
+  "id": "clay",
+  "file": "toys",
+  "name": "การ์ตูน 3D (Zach D. Films)",
+  "opt": {
+   "kind": "clay"
+  }
+ },
+ {
+  "id": "voxel",
+  "file": "toys",
+  "name": "Minecraft",
+  "opt": {
+   "kind": "voxel"
+  },
+  "sub": {
+   "font": "700 52px Chakra"
+  }
+ },
+ {
+  "id": "brick",
+  "file": "toys",
+  "name": "ตัวต่อของเล่น",
+  "opt": {
+   "kind": "brick"
+  },
+  "sub": {
+   "font": "600 58px Mitr"
+  }
+ },
+ {
+  "id": "lowpoly",
+  "file": "toys",
+  "name": "Low-poly ยุค PS1",
+  "opt": {
+   "kind": "lowpoly"
+  },
+  "sub": {
+   "font": "700 50px Chakra",
+   "color": "#ffe23e",
+   "stroke": "8px #000"
+  }
+ },
+ {
+  "id": "t-stick",
+  "file": "toon",
+  "name": "Stick Figure",
+  "opt": {
+   "k": "stick"
+  },
+  "sub": {}
+ },
+ {
+  "id": "t-kurz",
+  "file": "toon",
+  "name": "Kurzgesagt",
+  "opt": {
+   "k": "kurz"
+  },
+  "sub": {
+   "font": "600 56px Mitr"
+  }
+ },
+ {
+  "id": "t-cel",
+  "file": "toon",
+  "name": "อนิเมะยุค 80",
+  "opt": {
+   "k": "cel"
+  },
+  "sub": {
+   "font": "700 54px Kanit",
+   "color": "#fff",
+   "stroke": "8px #2a0f5c"
+  }
+ },
+ {
+  "id": "t-manga",
+  "file": "toon",
+  "name": "มังงะ",
+  "opt": {
+   "k": "manga"
+  },
+  "sub": {
+   "off": 1
+  }
+ },
+ {
+  "id": "t-rubber",
+  "file": "toon",
+  "name": "การ์ตูนขาวดำยุค 1930",
+  "opt": {
+   "k": "rubber"
+  },
+  "sub": {
+   "color": "#f4f4f4",
+   "stroke": "10px #111"
+  }
+ },
+ {
+  "id": "t-pixel",
+  "file": "toon",
+  "name": "เกมพิกเซล 16-bit",
+  "opt": {
+   "k": "pixel"
+  },
+  "sub": {
+   "off": 1
+  }
+ },
+ {
+  "id": "t-crayon",
+  "file": "toon",
+  "name": "สมุดนิทานสีเทียน",
+  "opt": {
+   "k": "crayon"
+  },
+  "sub": {
+   "font": "700 60px Mali"
+  }
+ },
+ {
+  "id": "t-water",
+  "file": "toon",
+  "name": "สีน้ำ",
+  "opt": {
+   "k": "water"
+  },
+  "sub": {
+   "font": "700 58px Mali",
+   "stroke": "10px #33304a"
+  }
+ },
+ {
+  "id": "t-paper",
+  "file": "toon",
+  "name": "กระดาษตัดซ้อนชั้น",
+  "opt": {
+   "k": "paper"
+  },
+  "sub": {
+   "font": "400 60px Itim"
+  }
+ },
+ {
+  "id": "t-neon",
+  "file": "toon",
+  "name": "ป้ายไฟนีออน",
+  "opt": {
+   "k": "neon"
+  },
+  "sub": {
+   "font": "400 62px Itim",
+   "stroke": "6px #120c24"
+  }
+ },
+ {
+  "id": "t-pop",
+  "file": "toon",
+  "name": "ป๊อปอาร์ต",
+  "opt": {
+   "k": "pop"
+  },
+  "sub": {
+   "font": "400 76px Pattaya",
+   "color": "#fff",
+   "stroke": "14px #111"
+  }
+ },
+ {
+  "id": "t-mid",
+  "file": "toon",
+  "name": "การ์ตูนยุค 50 (Mid-century)",
+  "opt": {
+   "k": "mid"
+  },
+  "sub": {
+   "font": "400 52px Chonburi",
+   "color": "#f7efd8",
+   "stroke": "10px #2b2a33"
+  }
+ },
+ {
+  "id": "t-puppet",
+  "file": "toon",
+  "name": "หนังตะลุง",
+  "opt": {
+   "k": "puppet"
+  },
+  "sub": {
+   "font": "400 60px Sriracha",
+   "color": "#ffe9b4",
+   "stroke": "10px #2a1008"
+  }
+ },
+ {
+  "id": "t-vox",
+  "file": "toon",
+  "name": "Vox คอลลาจกระดาษ",
+  "opt": {
+   "k": "vox"
+  },
+  "sub": {
+   "font": "700 52px Kanit",
+   "color": "#fffdf6",
+   "stroke": "12px #17161a"
+  }
+ },
+ {
+  "id": "g-graph",
+  "name": "กราฟมินิมอล",
+  "file": "minis",
+  "opt": {
+   "k": "graph"
+  },
+  "sub": {
+   "color": "#121212",
+   "stroke": "12px #fbfbf9",
+   "y": 30,
+   "font": "700 48px Kanit"
+  },
+  "lines": [
+   [
+    "sales",
+    "mek",
+    0.8,
+    2.9,
+    "ยอดขายคืนนี้ สามร้อยสิบสองบาท"
+   ],
+   [
+    "sales2",
+    "mek",
+    3.75,
+    4.45,
+    "ขนมจีบเหลือสี่ลูก ไส้กรอกเหลือสอง"
+   ]
+  ]
+ },
+ {
+  "id": "g-map",
+  "name": "แผนที่เส้นทาง",
+  "kit": "map-route",
+  "gl": [
+   1920,
+   1080
+  ],
+  "spec": {
+   "destination": "ร้าน 25 น.",
+   "minutes": 25,
+   "distance": 2.5,
+   "unit": "กม.",
+   "places": [
+    "ท่าเรือ",
+    "สวนสาธารณะ",
+    "ตลาดเก่า",
+    "สถานี",
+    "คลอง"
+   ],
+   "accent": "#e0524f",
+   "seed": 7
+  },
+  "sub": {
+   "color": "#16181b",
+   "stroke": "12px #fff",
+   "font": "700 52px Kanit"
+  },
+  "lines": [
+   [
+    "out200",
+    "mek",
+    1.2,
+    2.3,
+    "ลูกค้านอกร้าน ประมาณสองร้อย"
+   ],
+   [
+    "notbuy",
+    "mek",
+    5.6,
+    2.05,
+    "พวกข้างนอก ไม่ได้มาซื้อของครับ"
+   ]
+  ],
+  "patch": [
+   [
+    "'Inter'",
+    "'Kanit'"
+   ],
+   [
+    "left:110px;top:250px",
+    "left:60px;top:120px"
+   ],
+   [
+    "sx > 140 && sx < 940 && sy > 400 && sy < 1560",
+    "sx > 80 && sx < 1840 && sy > 90 && sy < 960"
+   ],
+   [
+    "100 + cw / 2, 980 - cw / 2",
+    "100 + cw / 2, 1820 - cw / 2"
+   ],
+   [
+    "'Arrived'",
+    "'ถึงแล้ว'"
+   ],
+   [
+    "} min`;",
+    "} นาที`;"
+   ],
+   [
+    "} to go`",
+    "} ก่อนถึงร้าน`"
+   ],
+   [
+    "function renderAt(t) {",
+    "const ZN=200,ZM=new THREE.InstancedMesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshLambertMaterial({color:'#57b46a'}),ZN),ZO=new THREE.Object3D();scene.add(ZM);function zombies(t){for(let i=0;i<ZN;i++){const a=i*2.399,r0=16+(i*7.3)%34,r1=2.2+Math.sqrt(i)*.42,k=smooth(.1+(i%17)*.03,3.1+(i%23)*.03,t),r=r0+(r1-r0)*k;ZO.position.set(END.x+Math.cos(a+.3*Math.sin(t*2+i))*r,.5+.12*Math.abs(Math.sin(t*16+i)),END.y+Math.sin(a+.3*Math.sin(t*2+i))*r);ZO.scale.set(1,1.5,1);ZO.updateMatrix();ZM.setMatrixAt(i,ZO.matrix);}ZM.instanceMatrix.needsUpdate=true;}\nwindow.renderAt=t=>renderAt(t*.42);window.BUILT=1;\nfunction renderAt(t) { zombies(t);"
+   ],
+   [
+    "${MIN} min",
+    "${MIN} นาที"
+   ],
+   [
+    "} in ${MIN}",
+    "} ใน ${MIN}"
+   ]
+  ]
+ },
+ {
+  "id": "g-cook",
+  "name": "แยกชิ้นส่วน (Breakdown)",
+  "file": "cooker",
+  "sub": {
+   "font": "700 52px Kanit",
+   "color": "#fff",
+   "y": 40
+  },
+  "lines": [
+   [
+    "award",
+    "mek",
+    0.8,
+    3.65,
+    "สองปีที่ผ่านมา ผมเคยได้รางวัลพนักงานดีเด่นหนึ่งครั้ง"
+   ],
+   [
+    "award2",
+    "mek",
+    5.9,
+    1.97,
+    "ได้ที่สอง รองจากหม้อหุงข้าว"
+   ]
+  ]
+ },
+ {
+  "id": "g-dan",
+  "name": "จุดกับเส้น (Dan Koe)",
+  "file": "minis",
+  "opt": {
+   "k": "dan"
+  },
+  "sub": {
+   "font": "600 46px Mitr",
+   "color": "#fff",
+   "stroke": "8px #000",
+   "y": 36
+  },
+  "lines": [
+   [
+    "end2",
+    "mek",
+    0.6,
+    4.33,
+    "แต่คืนนั้น มีคนนึงในร้าน โดนกัดมาแล้ว"
+   ],
+   [
+    "end3",
+    "mek",
+    5.3,
+    3.89,
+    "และผมเพิ่งล็อกทุกคน ไว้กับเขา"
+   ]
+  ]
+ },
+ {
+  "id": "g-mini",
+  "name": "มินิมอลขาวดำ",
+  "file": "minis",
+  "opt": {
+   "k": "mini"
+  },
+  "sub": {
+   "font": "600 46px Mitr",
+   "color": "#fff",
+   "stroke": "8px #000",
+   "y": 34
+  },
+  "lines": [
+   [
+    "rule",
+    "mek",
+    0.5,
+    2.64,
+    "กฎของร้านเรามีข้อเดียว ห้ามปิดร้าน"
+   ],
+   [
+    "rule1",
+    "mek",
+    3.7,
+    1.29,
+    "ไฟดับห้ามปิด"
+   ],
+   [
+    "rule2",
+    "mek",
+    5.5,
+    1.4,
+    "น้ำท่วมห้ามปิด"
+   ]
+  ]
+ },
+ {
+  "id": "g-horizon",
+  "name": "ขอบฟ้าภาพยนตร์ (Anthropic)",
+  "kit": "anthropic",
+  "gl": [
+   1080,
+   1920
+  ],
+  "spec": {
+   "title": "กะดึก",
+   "worlds": [
+    "dune",
+    "ice",
+    "mars",
+    "orbit",
+    "moon"
+   ],
+   "grain": 1
+  },
+  "sub": {
+   "font": "600 48px Mitr",
+   "color": "#fff",
+   "stroke": "6px rgba(0,0,0,.6)"
+  },
+  "lines": [
+   [
+    "name",
+    "mek",
+    1.0,
+    5.22,
+    "ผมชื่อเมฆ ทำกะดึกที่นี่มาสองปี คืนนี้เป็นคืนสุดท้าย พรุ่งนี้ผมลาออก"
+   ]
+  ],
+  "patch": [
+   [
+    "#root{position:relative;width:1080px;height:1920px",
+    "#root{position:absolute;left:0;top:-1110px;transform-origin:0 0;transform:scale(1.77778);height:1920px;width:1080px"
+   ],
+   [
+    "#c{position:absolute;left:0;top:0;width:1080px;height:1920px;",
+    "#c{position:absolute;left:0;top:0;height:1920px;width:1080px;"
+   ],
+   [
+    "font:500 100px/1 'Newsreader',serif",
+    "font:400 100px/1 'Chonburi',serif"
+   ],
+   [
+    "const END = 82;",
+    "const END = 150;"
+   ],
+   [
+    "205 + 212 * t",
+    "60 + 105 * t"
+   ],
+   [
+    "function renderAt(t) {\n  const f",
+    "window.BUILT=1;window.renderAt=renderAt;\nfunction renderAt(t) {\n  const f"
+   ],
+   [
+    "gl.useProgram(prog.p);\n",
+    "gl.useProgram(prog.p); const big=!to||to.h===H; if(big){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,670,1080,640);}else gl.disable(gl.SCISSOR_TEST);\n"
+   ],
+   [
+    "expose(b, 0, 28)",
+    "expose(b, 0, 12)"
+   ]
+  ]
+ }
+]
