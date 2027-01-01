@@ -55,12 +55,12 @@ const hash=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v)}
 function P(x,id,X,Y,o={}){
  const c=CAST[id],q=Object.assign({},c,o),s=o.s||SZ(Y),seed=id.length*1.7+id.charCodeAt(1)+(o.v||0)*2.3;
  const face=Object.assign({},c.face,o.face);let tilt=q.headTilt||0,bob=(o.bob||0),sq=q.squash||1;if(!o.still){const b=Math.sin(GT*2.4+seed);sq*=1+b*.009;tilt+=Math.sin(GT*1.1+seed)*.018;}
- if(SPK===id&&!o.mute){const k=hash(Math.floor(GT*9)+seed);face.mouth=k<.3?'o':k<.74?'grin':(c.face.mouth==='teeth'?'teeth':'flat');tilt+=Math.sin(GT*5)*.035;bob-=Math.abs(Math.sin(GT*6.5))*.008;}
+ if(SPK===id&&!o.mute){const k=hash(Math.floor(GT*9)+seed);face.mouth=k<.3?'o':k<.74?'grin':(c.face.mouth==='teeth'?'teeth':'flat');if(o.gentle&&face.mouth=='grin')face.mouth='o';tilt+=Math.sin(GT*5)*.035;bob-=Math.abs(Math.sin(GT*6.5))*.008;}
  if(!c.z&&!o.still&&(GT+seed*.37)%3.3<.11)face.blink=1;
  if(id==='mark'&&!o.still)X+=Math.sin(GT*40)*s*.0025;
  if(o.walk!=null){const w=o.walk;q.legs={L:[Math.sin(w)*.6+.05,-Math.max(0,Math.sin(w+1))*.6],R:[-Math.sin(w)*.6+.05,-Math.max(0,-Math.sin(w+1))*.6]};bob-=Math.abs(Math.sin(w))*.028;tilt+=Math.sin(w)*.04;}
  if(o.sit){q.legs={L:[2.15,-2.0],R:[2.15,-2.0]};ellipse(x,X,Y,s*.24,s*.04);x.fillStyle='rgba(70,45,90,.20)';x.fill();Y+=s*.235;q.shadow=false;}
- [HEAD,HEAD_SH]=HEADS[c.z&&!o.human?'z':'n'];
+ [HEAD,HEAD_SH]=HEADS[o.skin||(c.z&&!o.human?'z':'n')];
  const over=(x,o)=>{if(c.over)c.over(x,o);if(q.palm){const u=lerp(.36,.09,q.palm),v=lerp(-.4,HY-.01,q.palm);tube(x,[[.085,SHO+.03],[.3,-.5],[u*.9,v-.07]],.032,{c:LIMB});ellipse(x,u*.9,v-.07,.05,.036,-.4);fillStroke(x,LIMB,LW);}};
  drawStick(x,Object.assign({},q,{x:X,y:Y,s,bob,squash:sq,headTilt:tilt,face,t:GT,belt:!!q.belt,draw:{back:c.back,body:c.body,hold:c.hold&&c.hold.bind(c),hair:c.hair,over}}));
  if(q.sweat){const k=(GT*.7)%1;sweat(x,X-s*.27,Y-s*(.95-k*.15),s*.05,1-k*k);sweat(x,X+s*.28,Y-s*(.87-((k+.5)%1)*.15),s*.036,1-((k+.5)%1)**2);}

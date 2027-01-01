@@ -130,12 +130,34 @@ def ending(d): # the recorder theme again, with strings under it
         for o,x in me[b%4]:c.n(bx,t+o,1.6,x,76)
         if b>2:c.n(tr,t,4.1,[r+24],34+u*4)
     return c
+def sad(d): # Yi's theme: the chime turned round, piano alone, then a cello line
+    c=Cue(60,105);p=c.inst(PIANO,96,58);s=c.inst(STR,62,76);v=c.inst(42,78,50);m=c.inst(BOX,50,84)
+    ch=[(41,[57,60,64]),(43,[59,62,67]),(40,[55,59,64]),(45,[57,60,64]),(38,[57,60,65]),(43,[55,59,65]),(36,[55,60,64]),(40,[56,59,62])]
+    me=[[(0,76),(1,72),(2,67),(3,69)],[(0,71),(1.5,74),(2,79)],[(0,76),(2,71)],[(0,72),(1,71),(2,69)],[(0,69),(1,72),(2,77),(3,76)],[(0,74),(2,71)],[(0,72),(1,67),(2,64)],[(0,68),(2,71)]]
+    for b in bars(d,c):
+        r,k=ch[b%8];t=b*4;c.n(p,t,3.8,r,44)
+        for i,q in enumerate([0,1,2,1]):c.n(p,t+i+.5,1.2,k[q],34)
+        if b>=1:
+            for o,x in me[(b-1)%8]:c.n(p,t+o,1.7,x,58)
+        if b>=2:c.n(s,t,4.2,k,min(50,26+b*4))
+        if b>=4:c.n(v,t,3.9,[r+12+(0 if b%2 else 7)],50)
+        if b%4==3:c.n(m,t+2,2,[84],34)
+    return c
+def dawn(d): # six in the morning: the chime in a major key at last
+    c=Cue(84,95);g=c.inst(NYL,84,46);f=c.inst(FLUTE,66,78);s=c.inst(STR,66,64);b=c.inst(UPB,80);m=c.inst(GLOCK,46,90)
+    ch=[(48,[55,60,64]),(45,[57,60,64]),(41,[57,60,65]),(43,[55,59,62])];me=[[(0,84),(1,79),(2,81),(3,88)],[(0,84),(2,81)],[(0,81),(1,84),(2,89),(3,88)],[(0,86),(2,83)]]
+    for q in bars(d,c):
+        r,k=ch[q%4];t=q*4;c.n(b,t,2,r-12,60);c.n(s,t,4.1,k,min(56,30+q*5))
+        for i,z in enumerate([0,1,2,1,0,1,2,1]):c.n(g,t+i/2,.9,k[z],46)
+        if q>=1:
+            for o,x in me[(q-1)%4]:c.n(f,t+o,1.1,x-12,58);c.n(m,t+o,1,x,28)
+    return c
 def jingle(d): # title and next-part card
     c=Cue(104,80);v=c.inst(VIBE,100,76);g=c.inst(NYL,84,48);b=c.inst(UPB,96);gl=c.inst(GLOCK,60,90)
     for o,x in((0,84),(1,79),(1.66,81),(2,88),(4,91)):c.n(v,o,2,x,74)
     for o,r,k in((0,36,[60,64,67,71]),(2,43,[59,62,65,69]),(4,36,[60,64,67,74])):c.n(b,o,1.8,r,76);c.n(g,o,2,k,56)
     c.n(gl,4,3,96,46);return c
-CUES=dict(night=night,shop=shop,guests=guests,eerie=eerie,chase=chase,sneaky=sneaky,lull=lull,tense=tense,ending=ending,jingle=jingle)
+CUES=dict(sad=sad,dawn=dawn,night=night,shop=shop,guests=guests,eerie=eerie,chase=chase,sneaky=sneaky,lull=lull,tense=tense,ending=ending,jingle=jingle)
 def play(name,secs,sr):
     if not SF:raise SystemExit('music needs fluidsynth and its soundfont: apt-get install -y fluidsynth fluid-soundfont-gm')
     with tempfile.TemporaryDirectory() as d:

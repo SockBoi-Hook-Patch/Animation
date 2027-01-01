@@ -58,8 +58,17 @@ S.update({'tape':nz(bp(noise(.6),1800,7000)*(.5+.5*np.sign(np.sin(2*np.pi*46*T(.
  'rustle':nz(seq([(a,bp(noise(.16),1800,8000)*np.sin(np.pi*T(.16)/.16)**2*g) for a,g in((0,.7),(.13,1),(.34,.6),(.46,.9))],.7)),'rattle':nz(seq([(i*.062,thud(.07,300+40*(i%3))+.4*bp(noise(.07),1500,6000)*np.exp(-T(.07)*60)) for i in range(18)],1.25)),
  'boing':nz(sweep(150,420,.42,5)*(1+.5*np.sin(2*np.pi*22*T(.42)))),'sizzle':nz(bp(noise(1.5),2500,9000)*(.5+.5*lp(R.standard_normal(int(1.5*SR)),40)/.05).clip(0,1.5)*np.sin(np.pi*T(1.5)/1.5)**.5),
  'down':nz(sweep(420,40,1.1,1.5)+.3*sweep(840,80,1.1,2)),'up':nz((sweep(60,420,.7,.4)+.3*sweep(120,840,.7,.6))*np.minimum(1,(.7-T(.7))*6)),'tread':nz(seq([(i*.38,thud(.16,140)) for i in range(4)],1.5))})
+# added for parts 4 to 6
+R=np.random.default_rng(23)
+def motor(d,f0,f1):
+    t=T(d);p=np.cumsum(np.interp(t,[0,d],[f0,f1]))/SR;return lp((p%1*2-1)*(.7+.3*np.sin(2*np.pi*p/2)),420)+.25*lp(noise(d)[:len(t)],300)
+S.update({'starter':nz(seq([(i*.17,motor(.13,38,46)) for i in range(8)],1.5)),'engine':nz(np.r_[motor(.7,34,70),motor(3.3,70,58)]*np.minimum(1,(4-T(4))*1.2)[:len(np.r_[motor(.7,34,70),motor(3.3,70,58)])]),'idle':nz(motor(3,40,41)*np.minimum(1,(3-T(3))*3)),
+ 'horn':nz(seq([(0,tone(349,.3,1,(1,.6,.5,.4,.3))+tone(440,.3,1,(1,.6,.5,.4,.3))),(.38,tone(349,.6,1,(1,.6,.5,.4,.3))+tone(440,.6,1,(1,.6,.5,.4,.3)))],1.1)),
+ 'latch':nz(seq([(0,lp(noise(.7),700)*np.sin(np.pi*T(.7)/.7)),(.62,thud(.6,70)),(.62,.4*bell(190,.7)),(.95,.5*thud(.2,240))],1.5)),'hum':nz((np.sin(2*np.pi*100*T(5))+.4*np.sin(2*np.pi*200*T(5))+.3*lp(noise(5),400))*np.sin(np.pi*T(5)/5)**.6),
+ 'birds':nz(seq([(a,sweep(f,f*1.35,.09,8)) for a,f in((0,2600),(.13,2900),(.26,2600),(1.1,3300),(1.22,3000),(2.1,2600),(2.23,2900),(2.36,3300),(3.2,3100),(3.32,2700))],3.8)),'skid':nz(bp(noise(.7),900,3200)*(.5+.5*np.sin(2*np.pi*70*T(.7)))*np.minimum(1,(.7-T(.7))*5)),
+ 'play':nz(seq([(0,bp(noise(.05),1500,8000)*np.exp(-T(.05)*110)),(.04,.7*thud(.12,260))],.25))})
 R=_R
-LV={'tape':.2,'rip':.35,'rustle':.35,'rattle':.35,'boing':.35,'sizzle':.22,'down':.4,'up':.35,'tread':.5,'chime':.5,'scream':.6,'crash':.8,'thud':.8,'heart':.95,'groan':.42,'groan2':.42,'roar':.6,'sting':.45,'mop':.3,'wind':.4,'buzz':.2,'beep':.3,'ding':.35,'pop':.3,'busy':.15,'squeak':.15,'creak':.4}
+LV={'starter':.45,'engine':.5,'idle':.3,'horn':.3,'latch':.75,'hum':.12,'birds':.16,'skid':.3,'play':.6,'tape':.2,'rip':.35,'rustle':.35,'rattle':.35,'boing':.35,'sizzle':.22,'down':.4,'up':.35,'tread':.5,'chime':.5,'scream':.6,'crash':.8,'thud':.8,'heart':.95,'groan':.42,'groan2':.42,'roar':.6,'sting':.45,'mop':.3,'wind':.4,'buzz':.2,'beep':.3,'ding':.35,'pop':.3,'busy':.15,'squeak':.15,'creak':.4}
 fx=np.zeros((N,2));vo=np.zeros((N,2));mu=np.zeros((N,2))
 def add(bus,t,x,g=1.,pan=0.):
     i=int(max(0,t)*SR);x=x[:max(0,N-i)];bus[i:i+len(x),0]+=x*g*(1-max(0,pan));bus[i:i+len(x),1]+=x*g*(1+min(0,pan))
@@ -90,7 +99,7 @@ sec=[(max(0,b['start']-b.get('pre',0)),b['mus']) for b in beats if b.get('mus')]
 G=dict(night=.8,chase=.9,lull=.8,tense=.85)
 for (a,m),(z,_) in zip(sec,sec[1:]):
     if m=='stop' or z-a<.2:continue
-    x=music.play(m,z-a,SR);t=np.arange(len(x))/SR;x=x*(np.minimum(1,t/(1.2 if m in('night','eerie','lull','tense','ending') else .02))*np.minimum(1,(t[-1]-t)/(.06 if m=='chase' else .6)))[:,None]
+    x=music.play(m,z-a,SR);t=np.arange(len(x))/SR;x=x*(np.minimum(1,t/(1.2 if m in('night','eerie','lull','tense','ending','sad','dawn') else .02))*np.minimum(1,(t[-1]-t)/(.06 if m=='chase' else .6)))[:,None]
     i=int(a*SR);x=x[:max(0,N-i)];mu[i:i+len(x)]+=x*G.get(m,.75)
 # duck music, and effects a little, under speech
 g=np.ones(N)
