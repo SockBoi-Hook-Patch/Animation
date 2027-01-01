@@ -27,7 +27,9 @@ B={
  'thep1':[('hero','A boastful older Thai security guard, gruff, slow and proud'),('a','Gruff, grim and quiet')],
  'zom1':[('suit3','Hoarse, dead, rasping monotone, very slow')],
  'extra1':[('ch0','Bright, cheerful recorded shop greeting'),('ph2','Flat, passive-aggressive manager reading out a text message'),('ph4','Flat, passive-aggressive manager reading out a text message')],
+ 'mek3':[('yi3',SAY),('wh3','Yelping loudly in pain')],
 }
+RETAKE=dict(yi3='mek3',wh3='mek3') # lines used from a later batch instead of the first one
 MARK0='อันนี้ไม่ใช่คอนเทนต์นะครับ! อันนี้ของจริง!' # second line of that take, not the script's wording, so it is dropped
 # shots that need time to play out even if the line is said faster
 MIN=dict(ph1=5.5,ph4=3.4,mop1=5.7,th3=3.2,ph3=2.5,wh3=1.2,chEnd=3.4,suit3=4)
@@ -93,7 +95,7 @@ def cut(k,again=False):
         y=x[int(a*SR):int(b*SR)].copy();n5=int(.01*SR);y[:n5]*=np.linspace(0,1,n5);y[-n5:]*=np.linspace(1,0,n5)
         h=''.join(w for w,s,e in ws if cuts[n]<=(s+min(e,s+.4))/2<cuts[n+1])
         q=difflib.SequenceMatcher(None,tx[n],clean(h),False).ratio();low|=q<.6
-        if i:save(f'{W}lines/{i}.wav',y)
+        if i and (RETAKE.get(i,k)==k or not os.path.exists(take(RETAKE[i]))):save(f'{W}lines/{i}.wav',y)
         out.append((k,i,len(y)/SR,f'{q:.2f} {text(i)}  =>  {h}'))
     return cut(k,True) if low and not again else out
 def tight(x,keep=.4):

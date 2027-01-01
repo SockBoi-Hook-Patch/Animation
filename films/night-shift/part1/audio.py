@@ -85,14 +85,14 @@ for (a,m),(z,_) in zip(sec,sec[1:]):
     if m=='stop' or z-a<.2:continue
     x=music.play(m,z-a,SR);t=np.arange(len(x))/SR;x=x*(np.minimum(1,t/(1.2 if m in('night','eerie','lull','tense','ending') else .02))*np.minimum(1,(t[-1]-t)/(.06 if m=='chase' else .6)))[:,None]
     i=int(a*SR);x=x[:max(0,N-i)];mu[i:i+len(x)]+=x*G.get(m,.75)
-# duck music under speech
+# duck music, and effects a little, under speech
 g=np.ones(N)
 for b in beats:
-    if b.get('t'):g[int(b['start']*SR):int(b['end']*SR)]=.45
+    if b.get('t'):g[int(b['start']*SR):int(b['end']*SR)]=.36
 w=int(.12*SR);c=np.cumsum(np.r_[np.full(w,g[0]),g,np.full(w,g[-1])]);g=((c[2*w:]-c[:-2*w])/(2*w))[:N]
 rms=lambda a:20*np.log10((a[np.abs(a).max(1)>.01]**2).mean()**.5)
 print('dB while sounding: fx %.1f voice %.1f music %.1f'%(rms(fx*.8),rms(vo) if vo.any() else -99,rms(mu)))
-mx=fx*.8+vo+mu*g[:len(mu),None];
+mx=fx*.8*(.4+.6*g[:,None])+vo+mu*g[:len(mu),None];
 # small room
 rv=np.zeros_like(mx)
 for dl,gg in((.031,.12),(.047,.09),(.071,.06)):k=int(dl*SR);rv[k:]+=mx[:-k,::-1]*gg
