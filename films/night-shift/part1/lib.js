@@ -79,8 +79,6 @@ function puff(ctx, x, y, r, t, col = '#f3efe6', seed = 3, alpha = 1) {
   const R = rng(seed); ctx.save(); ctx.globalAlpha = alpha;
   const blobs = [];
   for (let i = 0; i < 6; i++) { const a = R() * TAU; const d = r * (.3 + R() * .5); blobs.push([x + Math.cos(a) * d, y + Math.sin(a) * d * .7, r * (.35 + R() * .3)]); }
-  ctx.beginPath(); blobs.forEach(b => { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, TAU); });
-  ctx.lineWidth = r * .12; ctx.strokeStyle = INK; ctx.stroke();
   ctx.beginPath(); blobs.forEach(b => { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, TAU); }); ctx.fillStyle = col; ctx.fill();
   ctx.beginPath(); blobs.forEach(b => { ctx.moveTo(b[0] + b[2] * .6, b[1] - b[2] * .25); ctx.arc(b[0] - b[2] * .1, b[1] - b[2] * .25, b[2] * .5, 0, TAU); });
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();

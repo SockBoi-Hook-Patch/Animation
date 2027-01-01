@@ -1,5 +1,15 @@
 # เสียงพากย์กะดึก
 
+## ฉบับที่ใช้อยู่: ElevenLabs (`eleven_v4`)
+เมฆ Niran, หยี OunJai, ตะวัน Tinnapob, เก่ง Anithast, มาร์ค Bump, เทพ KhunArm, ประตู Bamboo, ผู้จัดการ Thanawat, ชายใส่สูท Mogul (voice_id อยู่ใน `eleven/*.json`)
+ผู้ใช้ขอให้เมฆพูดเร็วและเสียงไม่ต่ำ จึงใช้แท็ก `[fast] [casual]`
+เสียงสร้างผ่านตัวเชื่อม ElevenLabs แล้วเก็บใน `eleven/` (mp3 กับ json ที่มีบทและเวลาของแต่ละคำ) ใช้ไฟล์ชุดนี้ต่อได้เลย ไม่ต้องพากย์ซ้ำ ผู้ใช้ทำไว้ให้เพื่อนดู ไม่ใช่เชิงพาณิชย์ และไม่ใส่เครดิตในคลิป
+
+1. `python3 eleven.py <workdir> check` ตัดเป็นบทๆ เขียน `../part1/durations.js` และ `voice.wav` (`check` ถอดเสียงเทียบกับบทด้วย ต้องมีคีย์ Gemini)
+2. `../part1/make.sh out.mp4 <workdir>/voice.wav`
+
+## ฉบับก่อน: Gemini
+
 **เสียงที่ผู้ใช้เลือก (Gemini `gemini-3.8-flash-tts`):** เมฆ Enceladus, หยี Sulafat, ตะวัน Fenrir, เก่ง Umbriel, มาร์ค Puck, เทพ Algenib
 ผู้ใช้ยังไม่ได้เลือกเสียงประตู (Leda) ผู้จัดการ (Schedar) และชายใส่สูท (Charon) ตั้งไว้แทนก่อน
 
