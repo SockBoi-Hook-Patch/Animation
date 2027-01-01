@@ -1,6 +1,6 @@
 // ---------- core helpers ----------
 const W = 1920, H = 1080, FPS = 24;
-const INK = '#54405a';
+const INK = '#1d1a24';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const inv = (a, b, v) => clamp((v - a) / (b - a));
@@ -42,7 +42,7 @@ function rrect(ctx, x, y, w, h, r) {
 }
 function fillStroke(ctx, fill, lw = 6, stroke = INK) {
   if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (lw > 0) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+  if (lw > 0) { ctx.lineWidth = lw >= 2 ? lw * 1.3 : lw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
 }
 function circle(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.01, r), 0, TAU); }
 function ellipse(ctx, x, y, rx, ry, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(.01, rx), Math.max(.01, ry), rot, 0, TAU); }
