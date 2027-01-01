@@ -13,11 +13,9 @@ MIN=dict(ph1=5.5,ph4=3.4,mop1=5.7,th3=3.2,ph3=2.5,wh3=1.2,chEnd=3.4,suit3=4,a=1.
 ID={} # text -> beat ids
 for b in dub.BT.values():
     if b.get('t'):ID.setdefault(dub.clean(b['t']),[]).append(b['id'])
-def cut(f):
-    d=json.load(open(f[:-3]+'json'));x=dub.pcm(f);D=len(x)/SR;out={}
-    raw=re.sub(r'\[(?:long |short )?pause\]','|',d['prompt']);raw=re.sub(r'\[[^\]]*\]','',raw);L=[dub.clean(s) for s in raw.split('|') if s.strip()]
+def spoken(words,L):
     s='';own=[];tag=False
-    for w in d['words']:
+    for w in words:
         if w['text'].startswith('['):tag=True
         if not tag:
             c=dub.clean(w['text']);s+=c;own+=[w]*len(c)
@@ -25,6 +23,28 @@ def cut(f):
     p=0;T=[]
     for t in L:
         i=s.index(t,p);p=i+len(t);T.append((own[i]['start'],own[p-1]['end']))
+    return T
+def heard(f,L):
+    """Some voices come without times: listen to the take, then match what was heard against the script."""
+    j=W+os.path.basename(f)+'.words.json'
+    if not os.path.exists(j):
+        import gemini
+        json.dump(gemini.words(f,'audio/mpeg'),open(j,'w'))
+    ws=json.load(open(j));s='';own=[]
+    for w in ws:c=dub.clean(w[0]);s+=c;own+=[w]*len(c)
+    M=[m for m in difflib.SequenceMatcher(None,''.join(L),s,False).get_matching_blocks() if m.size]
+    def at(p,end):
+        for m in(reversed(M) if end else M):
+            if end and m.a<=p:return own[m.b+min(p-m.a,m.size-1)][2]
+            if not end and m.a+m.size>p:return own[m.b+max(0,p-m.a)][1]
+        return own[0][1] if end else own[-1][2]
+    p=0;T=[]
+    for t in L:T.append((at(p,False),at(p+len(t)-1,True)));p+=len(t)
+    return T
+def cut(f):
+    d=json.load(open(f[:-3]+'json'));x=dub.pcm(f);D=len(x)/SR;out={}
+    raw=re.sub(r'\[(?:long |short )?pause\]','|',d['prompt']);raw=re.sub(r'\[[^\]]*\]','',raw);L=[dub.clean(s) for s in raw.split('|') if s.strip()]
+    T=spoken(d['words'],L) if d['words'] else heard(f,L)
     S=dub.silences(x);C=[0.]
     for (_,b),(a,_) in zip(T,T[1:]): # cut in the middle of the longest quiet stretch between two lines
         g=max((min(e,a+.3)-max(s,b-.6),max(s,b-.6),min(e,a+.3)) for s,e in [*S,(b,b)]);C.append((g[1]+g[2])/2 if g[0]>0 else (a+b)/2)
@@ -47,11 +67,13 @@ def main():
     if 'ch0' in lines:sp.run(['ffmpeg','-v','error','-y','-i',W+'lines/ch0.wav','-af',f'asetrate={int(SR*.62)},aresample={SR},vibrato=f=4:d=.35',W+'lines/chEnd.wav'],check=True);lines['chEnd']=1
     if 'check' in sys.argv:
         import gemini
-        for i in lines:
-            if BT[i]['who']=='door' and i!='ch0':continue
+        from concurrent.futures import ThreadPoolExecutor
+        def hear(i):
             try:h=''.join(w[0] for w in gemini.words(f'{W}lines/{i}.wav','audio/wav'))
             except Exception as e:h='?'+str(e)[:40]
-            print(f"{difflib.SequenceMatcher(None,dub.clean(BT[i]['t']),dub.clean(h),False).ratio():.2f} {len(dub.pcm(f'{W}lines/{i}.wav'))/SR:.2f}s {i} {BT[i]['t']} => {h}",flush=True)
+            return f"{difflib.SequenceMatcher(None,dub.clean(BT[i]['t']),dub.clean(h),False).ratio():.2f} {len(dub.pcm(f'{W}lines/{i}.wav'))/SR:.2f}s {i} {BT[i]['t']} => {h}"
+        with ThreadPoolExecutor(6) as P:
+            for r in P.map(hear,[i for i in lines if BT[i]['who']!='door' or i=='ch0']):print(r,flush=True)
     miss=[b['id'] for b in say if b['id'] not in lines]
     if miss:raise SystemExit('lines missing: '+' '.join(miss))
     A={b['id']:dub.pcm(f"{W}lines/{b['id']}.wav") for b in say}
