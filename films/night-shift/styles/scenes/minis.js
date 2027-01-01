@@ -1,6 +1,6 @@
 // The quiet graphic styles: line graph, one-dot tree, climbing dot. Inserts for the film rather than whole scenes.
 import{clamp,lerp,ss}from'/story.js';
-const E3=x=>1-(1-clamp(x))**3,back=x=>{x=clamp(x);return 1+2.7*(x-1)**3+1.7*(x-1)**2};
+const E3=x=>1-(1-clamp(x))**3,back=x=>{x=clamp(x);return Math.max(0,1+2.7*(x-1)**3+1.7*(x-1)**2)};
 export default async function({k}){const c=document.getElementById('c'),g=c.getContext('2d');let sd=9;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
  const T=(s,x,y,z,col,a=1,al='center',f='Kanit',w=700)=>{g.globalAlpha=clamp(a);g.font=`${w} ${z}px ${f}`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y);g.globalAlpha=1;};
  if(k=='graph'){const P=[];for(let i=0;i<=200;i++){const u=i/200;P.push(clamp(.04+.1*u+.55*ss(.18,.42,u)-.08*ss(.45,.55,u)+.36*ss(.6,.93,u)+.012*Math.sin(u*40)));}const mark=[[.3,'ขนมจีบ'],[.52,'ลูกค้าหายไปหนึ่ง'],[.82,'ไส้กรอก']];
